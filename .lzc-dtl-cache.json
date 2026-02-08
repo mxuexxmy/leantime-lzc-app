@@ -1,0 +1,42 @@
+{
+  "name": "Leantime",
+  "package": "xyz.mxue.leantime",
+  "description": "Leantime是一个专为非项目经理设计的项目管理系统，它结合了策略、规划和执行，同时确保团队中的每个人都能轻松使用。考虑到ADHD（注意力缺陷多动障碍）、阅读障碍和自闭症用户的需求，Leantime 提供了一个简单易用的界面，同时具备丰富的功能。",
+  "homepage": "https://github.com/Leantime/leantime",
+  "author": "Leantime",
+  "app_features": [],
+  "subdomain": "leantime",
+  "version": "0.0.1",
+  "iconPath": "icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "leantime_${LEAN_PORT}_80": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_mysql_8.4": {
+    "originalImage": "mysql:8.4",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/mysql:4db12d62c1220d4f",
+    "timestamp": "2025-02-16T15:04:27.355Z"
+  },
+  "leantime_db_volume_/var/lib/mysql_action": "emptyDir",
+  "leantime_db_volume_/var/lib/mysql_location": "app_data",
+  "image_leantime_leantime_latest": {
+    "originalImage": "leantime/leantime:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/leantime/leantime:59c05aa37464a595",
+    "timestamp": "2025-02-16T15:05:28.316Z"
+  },
+  "leantime_volume_/var/www/html/public/userfiles_action": "emptyDir",
+  "leantime_volume_/var/www/html/public/userfiles_location": "app_data",
+  "leantime_volume_/var/www/html/userfiles_action": "emptyDir",
+  "leantime_volume_/var/www/html/userfiles_location": "app_data",
+  "leantime_volume_/var/www/html/app/Plugins_action": "emptyDir",
+  "leantime_volume_/var/www/html/app/Plugins_location": "app_data"
+}

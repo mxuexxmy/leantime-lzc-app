@@ -1,0 +1,252 @@
+lzc-sdk-version: "0.1"
+name: Leantime
+package: xyz.mxue.leantime
+version: 0.0.1
+description: Leantime是一个专为非项目经理设计的项目管理系统，它结合了策略、规划和执行，同时确保团队中的每个人都能轻松使用。考虑到ADHD（注意力缺陷多动障碍）、阅读障碍和自闭症用户的需求，Leantime
+  提供了一个简单易用的界面，同时具备丰富的功能。
+homepage: https://github.com/Leantime/leantime
+author: Leantime
+application:
+  subdomain: leantime
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://leantime.xyz.mxue.leantime.lzcapp:80/
+  public_path:
+    - /dist
+    - /api    
+services:
+  leantime_db:
+    image: registry.lazycat.cloud/mxuexxmy/library/mysql:4db12d62c1220d4f
+    environment:
+      - LEAN_PORT=80
+      - LEAN_APP_URL=
+      - LEAN_APP_DIR=
+      - LEAN_DEBUG=0
+      - MYSQL_ROOT_PASSWORD=changeme123
+      - MYSQL_DATABASE=leantime
+      - MYSQL_USER=lean
+      - MYSQL_PASSWORD=changeme123
+      - LEAN_DB_HOST=leantime_db
+      - LEAN_DB_USER=lean
+      - LEAN_DB_PASSWORD=changeme123
+      - LEAN_DB_DATABASE=leantime
+      - LEAN_DB_PORT=3306
+      - LEAN_SITENAME=Leantime
+      - LEAN_LANGUAGE=zh-CN
+      - LEAN_DEFAULT_TIMEZONE=Asia/Shanghai
+      - LEAN_LOG_PATH=
+      - LEAN_DISABLE_LOGIN_FORM=false
+      - LEAN_SESSION_PASSWORD=3evBlq9zdUEuzKvVJHWWx3QzsQhturBApxwcws2m
+      - LEAN_SESSION_EXPIRATION=28800
+      - LEAN_SESSION_SECURE=false
+      - LEAN_LOGO_PATH=/dist/images/logo.svg
+      - LEAN_PRINT_LOGO_URL=/dist/images/logo.png
+      - LEAN_DEFAULT_THEME=default
+      - LEAN_PRIMARY_COLOR=#006d9f
+      - LEAN_SECONDARY_COLOR=#00a886
+      - LEAN_USER_FILE_PATH=userfiles/
+      - LEAN_DB_BACKUP_PATH=backupdb/
+      - LEAN_USE_S3=false
+      - LEAN_S3_KEY=
+      - LEAN_S3_SECRET=
+      - LEAN_S3_BUCKET=
+      - LEAN_S3_USE_PATH_STYLE_ENDPOINT=false
+      - LEAN_S3_REGION=
+      - LEAN_S3_FOLDER_NAME=
+      - LEAN_S3_END_POINT=null
+      - LEAN_EMAIL_RETURN=
+      - LEAN_EMAIL_USE_SMTP=false
+      - LEAN_EMAIL_SMTP_HOSTS=
+      - LEAN_EMAIL_SMTP_AUTH=true
+      - LEAN_EMAIL_SMTP_USERNAME=
+      - LEAN_EMAIL_SMTP_PASSWORD=
+      - LEAN_EMAIL_SMTP_AUTO_TLS=true
+      - LEAN_EMAIL_SMTP_SECURE=
+      - LEAN_EMAIL_SMTP_SSLNOVERIFY=false
+      - LEAN_EMAIL_SMTP_PORT=
+      - LEAN_LDAP_USE_LDAP=false
+      - LEAN_LDAP_LDAP_DOMAIN=
+      - LEAN_LDAP_LDAP_TYPE=OL
+      - LEAN_LDAP_HOST=
+      - LEAN_LDAP_PORT=389
+      - LEAN_LDAP_URI=
+      - LEAN_LDAP_DN=
+      - |-
+        LEAN_LDAP_KEYS={
+                \"username\":\"uid\",
+                \"groups\":\"memberOf\",
+                \"email\":\"mail\",
+                \"firstname\":\"displayname\",
+                \"lastname\":\"\",
+                \"phone\":\"telephoneNumber\",
+                \"jobTitle\":\"title\"
+                \"jobLevel\":\"level\"
+                \"department\":\"department\"
+
+        }
+      - LEAN_LDAP_DEFAULT_ROLE_KEY=20;
+      - |-
+        LEAN_LDAP_GROUP_ASSIGNMENT={
+                       \"5\": {
+                         \"ltRole\":\"readonly\",
+                         \"ldapRole\":\"readonly\"
+                       },
+                       \"10\": {
+                         \"ltRole\":\"commenter\",
+                          \"ldapRole\":\"commenter\"
+                       },
+                       \"20\": {
+                         \"ltRole\":\"editor\",
+                          \"ldapRole\":\"editor\"
+                       },
+                       \"30\": {
+                         \"ltRole\":\"manager\",
+                          \"ldapRole\":\"manager\"
+                       },
+                       \"40\": {
+                         \"ltRole\":\"admin\",
+                          \"ldapRole\":\"administrators\"
+                       },
+                       \"50\": {
+                         \"ltRole\":\"owner\",
+                         \"ldapRole\":\"administrators\"
+                       }
+        }
+      - LEAN_OIDC_ENABLE=false
+      - LEAN_OIDC_CLIENT_ID=
+      - LEAN_OIDC_CLIENT_SECRET=
+      - LEAN_OIDC_CREATE_USER=false
+      - LEAN_OIDC_DEFAULT_ROLE=20
+      - LEAN_USE_REDIS=false
+      - LEAN_REDIS_URL=
+      - LEAN_REDIS_HOST=
+      - LEAN_REDIS_PORT=6379
+      - LEAN_REDIS_PASSWORD=
+      - LEAN_REDIS_SCHEME=
+      - LEAN_RATELIMIT_GENERAL=1000
+      - LEAN_RATELIMIT_API=10
+      - LEAN_RATELIMIT_AUTH=20
+    command: --character-set-server=UTF8MB4 --collation-server=UTF8MB4_unicode_ci
+    binds:
+      - /lzcapp/var/mysql:/var/lib/mysql
+  leantime:
+    image: registry.lazycat.cloud/mxuexxmy/leantime/leantime:59c05aa37464a595
+    environment:
+      - LEAN_PORT=80
+      - LEAN_APP_URL=
+      - LEAN_APP_DIR=
+      - LEAN_DEBUG=0
+      - MYSQL_ROOT_PASSWORD=changeme123
+      - MYSQL_DATABASE=leantime
+      - MYSQL_USER=lean
+      - MYSQL_PASSWORD=changeme123
+      - LEAN_DB_HOST=leantime_db
+      - LEAN_DB_USER=lean
+      - LEAN_DB_PASSWORD=changeme123
+      - LEAN_DB_DATABASE=leantime
+      - LEAN_DB_PORT=3306
+      - LEAN_SITENAME=Leantime
+      - LEAN_LANGUAGE=zh-CN
+      - LEAN_DEFAULT_TIMEZONE=Asia/Shanghai
+      - LEAN_LOG_PATH=
+      - LEAN_DISABLE_LOGIN_FORM=false
+      - LEAN_SESSION_PASSWORD=3evBlq9zdUEuzKvVJHWWx3QzsQhturBApxwcws2m
+      - LEAN_SESSION_EXPIRATION=28800
+      - LEAN_SESSION_SECURE=false
+      - LEAN_LOGO_PATH=/dist/images/logo.svg
+      - LEAN_PRINT_LOGO_URL=/dist/images/logo.png
+      - LEAN_DEFAULT_THEME=default
+      - LEAN_PRIMARY_COLOR=#006d9f
+      - LEAN_SECONDARY_COLOR=#00a886
+      - LEAN_USER_FILE_PATH=userfiles/
+      - LEAN_DB_BACKUP_PATH=backupdb/
+      - LEAN_USE_S3=false
+      - LEAN_S3_KEY=
+      - LEAN_S3_SECRET=
+      - LEAN_S3_BUCKET=
+      - LEAN_S3_USE_PATH_STYLE_ENDPOINT=false
+      - LEAN_S3_REGION=
+      - LEAN_S3_FOLDER_NAME=
+      - LEAN_S3_END_POINT=null
+      - LEAN_EMAIL_RETURN=
+      - LEAN_EMAIL_USE_SMTP=false
+      - LEAN_EMAIL_SMTP_HOSTS=
+      - LEAN_EMAIL_SMTP_AUTH=true
+      - LEAN_EMAIL_SMTP_USERNAME=
+      - LEAN_EMAIL_SMTP_PASSWORD=
+      - LEAN_EMAIL_SMTP_AUTO_TLS=true
+      - LEAN_EMAIL_SMTP_SECURE=
+      - LEAN_EMAIL_SMTP_SSLNOVERIFY=false
+      - LEAN_EMAIL_SMTP_PORT=
+      - LEAN_LDAP_USE_LDAP=false
+      - LEAN_LDAP_LDAP_DOMAIN=
+      - LEAN_LDAP_LDAP_TYPE=OL
+      - LEAN_LDAP_HOST=
+      - LEAN_LDAP_PORT=389
+      - LEAN_LDAP_URI=
+      - LEAN_LDAP_DN=
+      - |-
+        LEAN_LDAP_KEYS={
+                \"username\":\"uid\",
+                \"groups\":\"memberOf\",
+                \"email\":\"mail\",
+                \"firstname\":\"displayname\",
+                \"lastname\":\"\",
+                \"phone\":\"telephoneNumber\",
+                \"jobTitle\":\"title\"
+                \"jobLevel\":\"level\"
+                \"department\":\"department\"
+
+        }
+      - LEAN_LDAP_DEFAULT_ROLE_KEY=20;
+      - |-
+        LEAN_LDAP_GROUP_ASSIGNMENT={
+                       \"5\": {
+                         \"ltRole\":\"readonly\",
+                         \"ldapRole\":\"readonly\"
+                       },
+                       \"10\": {
+                         \"ltRole\":\"commenter\",
+                          \"ldapRole\":\"commenter\"
+                       },
+                       \"20\": {
+                         \"ltRole\":\"editor\",
+                          \"ldapRole\":\"editor\"
+                       },
+                       \"30\": {
+                         \"ltRole\":\"manager\",
+                          \"ldapRole\":\"manager\"
+                       },
+                       \"40\": {
+                         \"ltRole\":\"admin\",
+                          \"ldapRole\":\"administrators\"
+                       },
+                       \"50\": {
+                         \"ltRole\":\"owner\",
+                         \"ldapRole\":\"administrators\"
+                       }
+        }
+      - LEAN_OIDC_ENABLE=false
+      - LEAN_OIDC_CLIENT_ID=
+      - LEAN_OIDC_CLIENT_SECRET=
+      - LEAN_OIDC_CREATE_USER=false
+      - LEAN_OIDC_DEFAULT_ROLE=20
+      - LEAN_USE_REDIS=false
+      - LEAN_REDIS_URL=
+      - LEAN_REDIS_HOST=
+      - LEAN_REDIS_PORT=6379
+      - LEAN_REDIS_PASSWORD=
+      - LEAN_REDIS_SCHEME=
+      - LEAN_RATELIMIT_GENERAL=1000
+      - LEAN_RATELIMIT_API=10
+      - LEAN_RATELIMIT_AUTH=20
+    depends_on:
+      - leantime_db
+    binds:
+      - /lzcapp/var/publish/userfiles:/var/www/html/public/userfiles
+      - /lzcapp/var/userfiles:/var/www/html/userfiles
+      - /lzcapp/var/Plugins:/var/www/html/app/Plugins
